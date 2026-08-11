@@ -1,8 +1,5 @@
 {
-  "framework": "angular",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist/ghulam-rasul-store-marketing-campaign/browser",
-  "rewrites": [
-    { "source": "/products/:path*", "destination": "/index.html" }
-  ]
+  "outputDirectory": "dist/ghulam-rasul-store/browser",
+  "framework": null
 }

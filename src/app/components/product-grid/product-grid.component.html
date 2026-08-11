@@ -1,0 +1,23 @@
+<section class="gr-products" aria-live="polite">
+  <div class="gr-products__heading">
+    <div>
+      <p class="gr-products__eyebrow">Ghulam Rasul Bazaar</p>
+      <h1>{{ selectedCategory() === allCategory ? 'All Products' : selectedCategory() }}</h1>
+      @if (searchTerm()) { <p class="gr-products__search">Search results for “{{ searchTerm() }}”</p> }
+    </div>
+    <span class="gr-products__count">{{ products().length }} products</span>
+  </div>
+
+  @if (products().length === 0) {
+    <div class="gr-empty">
+      <h2>No products found</h2>
+      <p>Try another search term or choose a different category.</p>
+    </div>
+  } @else {
+    <div class="gr-grid">
+      @for (product of products(); track product.id) {
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</section>
